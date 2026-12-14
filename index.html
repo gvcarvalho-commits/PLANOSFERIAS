@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cronograma de férias 2026-2027</title>
+<meta name="claude:search" content="Calendário interativo de férias de dezembro a fevereiro, com apresentações semanais, passeios, projetos em casa, leituras e um plano de estudos de pré-cálculo, cálculo 1 e mecânica. Toque num dia para ver as atividades, marque o que foi feito e inclua sugestões na agenda. Parece um planner ou agenda escolar colorida por tipo de atividade.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4f8,#13241c);--ink:light-dark(#0e3b2a,#fbe9f1);--mute:light-dark(#4f7262,#c7a9b8);--line:light-dark(#0e3b2a,#f7b6d2);--card:light-dark(#ffffff,#1c3328);--sky:#0e7a4e;--sun:#ff3d8b;--pink:#ff3d8b;--pk2:light-dark(#ffc7dd,#5c2440);--gr2:light-dark(#c9f2d9,#1f4a35);
+--apr:#ff3d8b;--pro:#12a05f;--pas:#0e5c3c;--cam:#7cc242;--doc:#c2186b;--lei:#ff8fb8;--ceu:#2fbf8f;--est:#e0559c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark],:root:not([data-theme=light]) {}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(circle,var(--pk2) 1.5px,transparent 1.6px) 0 0/22px 22px;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#0e7a4e;color:#fff;padding:26px 0 0;position:relative;overflow:hidden}
+header::after{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:#ff3d8b;opacity:.9;z-index:0}
+header .wrap{position:relative;z-index:1}
+header .doodle{font-family:'Gochi Hand',cursive;font-size:22px;color:#ffc7dd;transform:rotate(-3deg);display:inline-block}
+header .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(36px,7vw,58px);text-shadow:4px 4px 0 #ff3d8b}
+.syncp{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:rgb(255 255 255/.18);vertical-align:middle;margin-left:6px}.syncp[data-c=ok]::before{content:'● ';color:#7cf2b0}.syncp[data-c=err]{background:#ff3d8b}
+
+header p{margin:6px 0 0;opacity:.85}
+.prog{display:flex;gap:18px;flex-wrap:wrap}
+.prog div{font-size:13px;background:#fff;color:#0e3b2a;border:3px solid #0e3b2a;border-radius:18px;padding:8px 14px;box-shadow:4px 4px 0 #0e3b2a;transform:rotate(var(--r,0deg))}.prog div:nth-child(1){--r:-2deg}.prog div:nth-child(2){--r:1.5deg;background:#ffc7dd}.prog div:nth-child(3){--r:-1deg;background:#c9f2d9}.prog b{display:block;font:700 26px Fredoka,sans-serif}
+nav.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav.tabs button{flex:none;border:3px solid transparent;border-bottom:0;background:transparent;color:#fff;padding:12px 18px;min-height:48px;border-radius:18px 18px 0 0;cursor:pointer;font:600 17px Fredoka,sans-serif}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:#0e3b2a}
+</style>
+<header><div class="wrap">
+  <div class="top">
+    <div><span class="doodle">eu + minha irmã ✦</span> <span id="sync" class="syncp"></span><h1>Férias de estudo</h1><p>14 de dezembro a 15 de fevereiro · 9 semanas</p></div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="cal" aria-selected="true">Agenda</button>
+    <button role="tab" data-v="sem" aria-selected="false">Semanas</button>
+    <button role="tab" data-v="est" aria-selected="false">Estudos</button>
+    <button role="tab" data-v="tem" aria-selected="false">Temas</button>
+    <button role="tab" data-v="sug" aria-selected="false">Ideias</button>
+    <button role="tab" data-v="ger" aria-selected="false">Gerenciar</button>
+  </nav>
+</div></header>
+
+<style>
+main{padding:18px 0 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:2.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:14px;font-weight:700;box-shadow:3px 3px 0 var(--line);display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=false]{opacity:.4;box-shadow:none;transform:translate(3px,3px)}
+.dot{width:11px;height:11px;border:1.5px solid var(--line);border-radius:50%;flex:none;background:var(--c)}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cal-head h2{font-size:clamp(24px,4vw,34px);flex:1;text-transform:capitalize}
+.nb{border:3px solid var(--line);background:var(--pink);color:#fff;font-weight:800;box-shadow:3px 3px 0 var(--line);border-radius:14px;width:44px;height:44px;cursor:pointer;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
+.day{background:var(--card);border:2.5px solid var(--line);border-radius:14px;transition:transform .15s;min-height:96px;padding:6px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.day.out{opacity:.3;cursor:default}
+.day.off{background:transparent;border:2px dashed var(--mute)}.day:not(.off):hover{transform:rotate(-1.5deg) scale(1.03)}
+.day.today .n{background:var(--sun);color:#fff;border-radius:99px;padding:0 7px}
+.day.sel{background:var(--pk2);box-shadow:4px 4px 0 var(--pink);border-color:var(--pink)}
+.day .n{font-weight:600;font-size:14px;align-self:flex-start}
+.ev{font-size:12px;font-weight:700;line-height:1.25;border:0;padding:2px 6px;background:var(--c);color:#fff;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.done{text-decoration:line-through;opacity:.6}
+.ev.st{background:transparent;color:var(--c);border:2px dashed var(--c)}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+@media(max-width:700px){.day{min-height:56px;align-items:center}.day .ev{display:none}.dots{display:flex;justify-content:center}.day .n{align-self:center}}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.split{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.panel{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px;box-shadow:6px 6px 0 var(--pink)}
+.panel h3{font-size:22px;margin-bottom:10px}.panel h3::first-letter{text-transform:uppercase}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--c)}
+.item .t{font-weight:600}
+.item .m{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--c);border-radius:99px;padding:1px 9px;margin-right:6px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.lnk{border:2px solid var(--line);background:var(--gr2);font-weight:700;border-radius:99px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:36px}
+.empty{color:var(--mute);font-size:14px}
+form.add{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+form.add input,form.add select{font-size:16px;padding:10px;border-radius:14px;border:2.5px solid var(--line);background:var(--bg);min-height:44px}
+form.add button{background:var(--pink);color:#fff;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);border-radius:14px;min-height:46px;font:600 17px Fredoka,sans-serif;cursor:pointer}form.add button:active,.chip:active,.nb:active{transform:translate(3px,3px);box-shadow:none}
+.legend{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<main class="wrap">
+
+<section id="v-cal">
+  <div class="bar" id="filters"></div>
+  <div class="split">
+    <div>
+      <div class="cal-head">
+        <button class="nb" id="prev" aria-label="Mês anterior">‹</button>
+        <h2 id="mtitle"></h2>
+        <button class="nb" id="next" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="legend">Etiqueta (ou bolinha) tracejada = bloco de estudo do dia, de segunda a quinta. Dias com borda tracejada ficam fora das férias.</p>
+    </div>
+    <div class="panel" id="daypanel"></div>
+  </div>
+</section>
+
+<style>
+.weeks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.wk h3{font-size:24px;color:var(--pink);margin-bottom:2px}
+.wk .sub{font-size:13px;color:var(--mute);margin-bottom:8px}
+.stbox{font-size:14px;background:var(--pk2);border:2px dashed var(--pink);border-radius:14px;padding:8px 10px;margin-bottom:6px}
+</style>
+<section id="v-sem" hidden><div class="weeks" id="weeks"></div></section>
+
+<style>
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:#fff;background:#0e7a4e;font-weight:800}th:first-child{border-radius:14px 0 0 0}th:last-child{border-radius:0 14px 0 0}
+td.ck input{width:24px;height:24px;accent-color:var(--est)}
+tr.done td:not(.ck){opacity:.5;text-decoration:line-through}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.pbar{height:22px;background:var(--card);border:3px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0 16px}
+.pbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,#ff3d8b 0 12px,#12a05f 12px 24px);transition:width .4s}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="v-est" hidden>
+  <h2 style="font-size:28px">Pré-cálculo, Cálculo 1 e Mecânica</h2>
+  <div class="pbar"><i id="estbar"></i></div>
+  <table class="stack"><thead><tr><th>Feito</th><th>Semana</th><th>Pré-cálculo</th><th>Cálculo 1</th><th>Mecânica</th></tr></thead><tbody id="esttb"></tbody></table>
+  <p class="note">Ritmo sugerido: segunda a quinta, 1h30 a 2h por dia.</p>
+</section>
+
+<style>
+.temas{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tm{background:var(--card);border-radius:20px;padding:16px;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);transition:transform .15s;cursor:pointer;text-align:left;display:block;width:100%}
+.tm:nth-child(odd){transform:rotate(-.8deg)}.tm:nth-child(even){transform:rotate(.8deg)}.tm:hover{transform:rotate(0) scale(1.02)}.tm[aria-pressed=true]{background:var(--pk2);box-shadow:5px 5px 0 var(--pink)}.tm[aria-pressed=true] .a::before{content:'★ ';color:var(--pink)}
+.tm .a{font-size:12px;color:var(--mute)}
+.tm .q{font-weight:700;font-family:Fredoka,sans-serif;font-size:18px;margin:4px 0}
+.tm .p{font-size:14px}.tm .s{font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+<section id="v-tem" hidden>
+  <p class="note" style="margin:0 0 12px">Toque num tema para marcar como escolhido para uma apresentação.</p>
+  <div class="temas" id="temas"></div>
+</section>
+
+<style>
+:root{--gl:light-dark(#d5dbe3,#2c3a33);--gb:light-dark(#ffffff,#16241d);--gs:light-dark(#f3f5f8,#1c2c24)}#v-ger{font-size:15px}
+#v-ger .gtools{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:grid;gap:8px}
+.grow1{display:flex;gap:8px}
+.grow1 input{flex:1;font-size:16px;padding:0 12px;height:44px;border:1px solid var(--gl);border-radius:10px;background:var(--gb)}
+.gnew{height:44px;padding:0 16px;border:0;border-radius:10px;background:#0e7a4e;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.seg{display:flex;border:1px solid var(--gl);border-radius:10px;overflow:hidden;background:var(--gb)}
+.seg button{flex:1;border:0;background:transparent;height:38px;font-size:13px;font-weight:700;cursor:pointer;color:var(--mute);padding:0 4px}
+.seg button+button{border-left:1px solid var(--gl)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gsel{height:38px;font-size:14px;border:1px solid var(--gl);border-radius:10px;background:var(--gb);padding:0 8px}
+.gcount{font-size:13px;color:var(--mute)}
+.gtab{background:var(--gb);border:1px solid var(--gl);border-radius:12px;overflow:hidden}
+.gmon{background:var(--gs);font-size:12px;font-weight:800;color:var(--mute);padding:6px 12px;text-transform:uppercase;letter-spacing:.04em}
+.gr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--gl);min-height:56px}
+.gr.out .gti{color:var(--mute)}.gr.dn .gti{text-decoration:line-through;color:var(--mute)}
+.gr>label{display:grid;place-items:center;height:100%;cursor:pointer}
+.gr>label input{width:20px;height:20px;accent-color:#0e7a4e}
+.gopen{border:0;background:transparent;text-align:left;padding:8px 4px;cursor:pointer;display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 10px;align-items:baseline;min-height:56px}
+.gopen:hover{background:var(--gs)}
+.gd{font-size:13px;font-weight:700;color:var(--mute);grid-row:span 2;line-height:1.2}
+.gd b{display:block;font-size:17px;color:var(--ink)}
+.gti{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gmeta{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gmeta i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
+.gag{border:1px solid var(--gl);background:var(--gb);border-radius:99px;font-size:12px;font-weight:700;height:32px;padding:0 10px;margin-right:8px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.gag[aria-pressed=true]{background:#0e7a4e;border-color:#0e7a4e;color:#fff}
+.sheetbg{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--gb);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px;font-size:15px}
+@media(min-width:701px){.sheetbg{align-items:center}.sheet{border-radius:16px}}
+.sheet h3{font:700 20px Fredoka,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{border:0;background:var(--gs);width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.sheet label.f{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--mute)}
+.sheet input[type=text],.sheet input[type=date]{font-size:16px;height:46px;padding:0 12px;border:1px solid var(--gl);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.drow{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px}
+.drow button{border:1px solid var(--gl);background:var(--gs);border-radius:10px;font-size:18px;cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--gl);background:var(--bg);border-radius:99px;height:38px;padding:0 12px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.pills button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg label{display:flex;gap:8px;align-items:center;border:1px solid var(--gl);border-radius:10px;height:46px;padding:0 12px;font-weight:700;cursor:pointer}
+.tg input{width:20px;height:20px;accent-color:#0e7a4e}
+.sact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sact button{height:48px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;border:1px solid var(--gl);background:var(--gs);color:var(--ink)}
+.sact .ok{background:#0e7a4e;border-color:#0e7a4e;color:#fff;grid-column:1/-1}
+.sact .rm{color:#c2185b}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0e3b2a;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:70;max-width:calc(100% - 24px);font-size:14px}
+.toast button{background:#ff3d8b;color:#fff;border:0;border-radius:8px;min-height:38px;padding:0 12px;font-weight:800;cursor:pointer}
+@media(max-width:700px){.toast{bottom:82px}}
+#v-ger details{margin-top:18px;border:1px solid var(--gl);border-radius:12px;background:var(--gb);padding:0 14px}
+#v-ger summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.bk{display:flex;gap:8px;flex-wrap:wrap}
+.bk button{height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--gl);background:var(--gs);font-weight:700;cursor:pointer}
+#v-ger textarea{width:100%;min-height:80px;font:13px ui-monospace,monospace;border:1px solid var(--gl);border-radius:10px;padding:8px;margin:10px 0 4px;background:var(--bg)}
+</style>
+<section id="v-ger" hidden>
+  <div class="gtools">
+    <div class="grow1"><input id="gq" type="search" placeholder="Buscar…" aria-label="Buscar atividade"><button class="gnew" id="gnew">+ Nova</button></div>
+    <div class="grow1"><div class="seg" id="gf" style="flex:1"></div><select class="gsel" id="gt" aria-label="Filtrar por tipo"></select></div>
+    <div class="gcount" id="gcount"></div>
+  </div>
+  <div class="gtab" id="glist"></div>
+  <details>
+    <summary>Backup e sincronizar com outro celular</summary>
+    <p class="note" style="margin:0 0 10px">Com a planilha conectada, tudo já sincroniza sozinho. O backup serve como cópia de segurança.</p>
+    <div class="bk"><button id="bcopy">Copiar backup</button><button id="bload">Carregar colado</button><button id="grest">Restaurar excluídos</button><button id="breset">Recomeçar</button></div>
+    <textarea id="btxt" placeholder="Cole o backup aqui"></textarea>
+    <p class="note" id="bmsg" style="margin:0 0 12px"></p>
+  </details>
+</section>
+
+<section id="v-sug" hidden>
+  <p class="note" style="margin:0 0 12px">Ideias que ainda não estão na agenda. Toque em “Pôr na agenda” para que apareçam no calendário.</p>
+  <div class="bar" id="sugf"></div>
+  <div class="panel" id="suglist"></div>
+</section>
+</main>
+
+<style>
+@media(max-width:700px){
+header{padding:14px 0 16px}header::after{width:120px;height:120px;right:-30px;top:-30px}
+header h1{font-size:32px;text-shadow:3px 3px 0 #ff3d8b}header .doodle{font-size:18px}header p{font-size:13px;margin-top:2px}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.prog div{border-width:2px;box-shadow:2px 2px 0 #0e3b2a;padding:6px 8px;font-size:11px;line-height:1.2;border-radius:12px}
+.prog b{font-size:20px!important}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#0e3b2a;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow:visible;border-top:3px solid #ff3d8b}
+nav.tabs button{flex:1;min-width:0;padding:0 2px;min-height:48px;border:0;border-radius:12px;font-size:12px;color:#ffc7dd}
+nav.tabs button[aria-selected=true]{background:#ff3d8b;color:#fff;border:0}
+body{padding-bottom:84px}
+#filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}
+#filters .chip{flex:none}
+main{padding-top:12px}
+.panel{padding:14px;box-shadow:4px 4px 0 var(--pink)}
+.cal-head h2{font-size:24px}
+.grid{gap:3px}
+.day{border-width:2px;border-radius:10px;padding:4px 2px}
+.day:not(.off):hover{transform:none}
+.wd{font-size:11px}
+.tm:nth-child(n){transform:none}
+}
+</style>
+<script>
+// >>> COLE AQUI, entre as aspas, a URL do Apps Script (termina em /exec):
+const API_URL = '';
+</script>
+<script>
+{
+const A=[{"id": "a0", "d": "2026-12-14", "a": "Chuva de meteoros Geminídeas", "t": "Céu", "l": "Casa", "o": "Olhar para norte/nordeste, longe de luzes", "inc": true}, {"id": "a1", "d": "2026-12-17", "a": "Museu de Geociências (IGc-USP)", "t": "Passeio", "l": "SP", "o": "Grátis, seg a sex. Confirmar o recesso antes de ir", "inc": false}, {"id": "a2", "d": "2026-12-19", "a": "Pinacoteca", "t": "Passeio", "l": "SP", "o": "Grátis aos sábados", "inc": false}, {"id": "a3", "d": "2026-12-20", "a": "Apresentação 1", "t": "Apresentação", "l": "Casa", "o": "10 a 15 min cada, mais perguntas", "inc": true}, {"id": "a4", "d": "2026-12-21", "a": "Solstício: medir a sombra de uma vareta", "t": "Projeto", "l": "Casa", "o": "Perto das 12h05", "inc": true}, {"id": "a5", "d": "2026-12-23", "a": "Documentário: Vulcões, a tragédia de Katia e Maurice Krafft", "t": "Documentário", "l": "Casa", "o": "Debate depois", "inc": true}, {"id": "a6", "d": "2026-12-27", "a": "Apresentação 2", "t": "Apresentação", "l": "Casa", "o": "", "inc": true}, {"id": "a7", "d": "2026-12-30", "a": "Cultivar cristais de sal e alúmen", "t": "Projeto", "l": "Casa", "o": "Observar por 1 semana", "inc": true}, {"id": "a8", "d": "2027-01-02", "a": "Parque Vicentina Aranha", "t": "Passeio", "l": "SJC", "o": "Grátis. Levar caderno para desenhar", "inc": true}, {"id": "a9", "d": "2027-01-03", "a": "Apresentação 3", "t": "Apresentação", "l": "Casa", "o": "", "inc": true}, {"id": "a10", "d": "2027-01-05", "a": "Decantação de sedimentos num pote", "t": "Projeto", "l": "Casa", "o": "Cronometrar cada camada", "inc": true}, {"id": "a11", "d": "2027-01-06", "a": "Pêndulo: medir a gravidade", "t": "Projeto", "l": "Casa", "o": "Liga com Mecânica", "inc": true}, {"id": "a12", "d": "2027-01-06", "a": "Museu Afro Brasil", "t": "Passeio", "l": "SP", "o": "Grátis às quartas", "inc": false}, {"id": "a13", "d": "2027-01-07", "a": "Museu Geológico (Parque da Água Branca)", "t": "Passeio", "l": "SP", "o": "Grátis, ter a dom, 9h às 17h", "inc": false}, {"id": "a14", "d": "2027-01-08", "a": "Clube de leitura: 1º encontro", "t": "Leitura", "l": "Casa", "o": "Livro ou artigo escolhido pelos dois", "inc": true}, {"id": "a15", "d": "2027-01-09", "a": "Memorial Aeroespacial (MAB)", "t": "Passeio", "l": "SJC", "o": "Sáb, dom e feriados, 9h às 17h", "inc": true}, {"id": "a16", "d": "2027-01-10", "a": "Apresentação 4", "t": "Apresentação", "l": "Casa", "o": "", "inc": true}, {"id": "a17", "d": "2027-01-13", "a": "Museu do Ipiranga", "t": "Passeio", "l": "SP", "o": "Grátis às quartas", "inc": false}, {"id": "a18", "d": "2027-01-14", "a": "Roteiro das pedras de construção no centro", "t": "Campo", "l": "SP", "o": "Identificar granito, mármore, arenito", "inc": false}, {"id": "a19", "d": "2027-01-16", "a": "Museu da Casa Brasileira (Parque da Cidade)", "t": "Passeio", "l": "SJC", "o": "Grátis, qui a dom, 10h às 17h", "inc": true}, {"id": "a20", "d": "2027-01-17", "a": "Apresentação 5", "t": "Apresentação", "l": "Casa", "o": "", "inc": true}, {"id": "a21", "d": "2027-01-19", "a": "Museu Catavento", "t": "Passeio", "l": "SP", "o": "Grátis às terças", "inc": false}, {"id": "a22", "d": "2027-01-20", "a": "Documentário: O sal da terra", "t": "Documentário", "l": "Casa", "o": "", "inc": true}, {"id": "a23", "d": "2027-01-21", "a": "Planetário Ibirapuera", "t": "Passeio", "l": "SP", "o": "Conferir sessões e ingressos", "inc": false}, {"id": "a24", "d": "2027-01-22", "a": "MAM: Panorama da Arte Brasileira", "t": "Passeio", "l": "SP", "o": "Grátis. Termina em 24/01", "inc": false}, {"id": "a25", "d": "2027-01-23", "a": "Parque CienTec: circuito sobre clima e planetas", "t": "Passeio", "l": "SP", "o": "Inscrição no Sympla, vagas limitadas", "inc": false}, {"id": "a26", "d": "2027-01-24", "a": "Apresentação 6", "t": "Apresentação", "l": "Casa", "o": "", "inc": true}, {"id": "a27", "d": "2027-01-27", "a": "Trilha no Pico do Jaraguá", "t": "Campo", "l": "SP", "o": "Observar quartzito, sem coletar", "inc": false}, {"id": "a28", "d": "2027-01-28", "a": "Blog ou podcast das apresentações", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a29", "d": "2027-01-29", "a": "Paulista: Japan House, Itaú Cultural e MASP", "t": "Passeio", "l": "SP", "o": "MASP grátis sexta à noite, com reserva", "inc": false}, {"id": "a30", "d": "2027-01-30", "a": "Clube de leitura: 2º encontro", "t": "Leitura", "l": "Casa", "o": "", "inc": true}, {"id": "a31", "d": "2027-01-31", "a": "Apresentação 7", "t": "Apresentação", "l": "Casa", "o": "", "inc": true}, {"id": "a32", "d": "2027-02-03", "a": "INPE", "t": "Passeio", "l": "SJC", "o": "Agendar antes e confirmar se há visita em fevereiro", "inc": true}, {"id": "a33", "d": "2027-02-04", "a": "IMS Paulista: Fernando Lemos", "t": "Passeio", "l": "SP", "o": "Termina em 07/02", "inc": false}, {"id": "a34", "d": "2027-02-05", "a": "Filmar um arremesso e analisar no Tracker", "t": "Projeto", "l": "Casa", "o": "Bom para derivadas", "inc": true}, {"id": "a35", "d": "2027-02-06", "a": "São Francisco Xavier: trilhas e cachoeiras", "t": "Campo", "l": "SJC", "o": "Distrito de SJC, cerca de 55 km do centro. Carnaval", "inc": true}, {"id": "a36", "d": "2027-02-07", "a": "Apresentação 8", "t": "Apresentação", "l": "Casa", "o": "Domingo de Carnaval", "inc": true}, {"id": "a37", "d": "2027-02-11", "a": "Observação de aves e desenho de paisagem", "t": "Campo", "l": "SJC", "o": "", "inc": true}, {"id": "a38", "d": "2027-02-12", "a": "Clube de leitura: 3º encontro", "t": "Leitura", "l": "Casa", "o": "", "inc": true}, {"id": "a39", "d": "2027-02-14", "a": "Apresentação 9: encerramento", "t": "Apresentação", "l": "Casa", "o": "Balanço das férias", "inc": true}, {"id": "a40", "d": "2026-12-18", "a": "Pluviômetro de garrafa PET", "t": "Projeto", "l": "Casa", "o": "Anotar a chuva todo dia até o fim das férias", "inc": false}, {"id": "a41", "d": "2026-12-22", "a": "Diário da Lua: desenhar as fases por um mês", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a42", "d": "2026-12-26", "a": "Entrevista com alguém da família sobre a vida há 50 anos", "t": "Projeto", "l": "Casa", "o": "Gravar só com permissão", "inc": false}, {"id": "a43", "d": "2026-12-28", "a": "Permeabilidade: água em areia, argila e cascalho", "t": "Projeto", "l": "Casa", "o": "Cronometrar e comparar", "inc": false}, {"id": "a44", "d": "2026-12-29", "a": "Indicador de pH com repolho roxo", "t": "Projeto", "l": "Casa", "o": "Testar vinagre, sabão e bicarbonato", "inc": false}, {"id": "a45", "d": "2027-01-04", "a": "Maquete de aquífero com corante", "t": "Projeto", "l": "Casa", "o": "Ver como a contaminação se espalha", "inc": false}, {"id": "a46", "d": "2027-01-11", "a": "Densidade de pedras com balança de cozinha", "t": "Projeto", "l": "Casa", "o": "Princípio de Arquimedes", "inc": false}, {"id": "a47", "d": "2027-01-12", "a": "Procurar micrometeoritos com ímã na água da calha", "t": "Projeto", "l": "Casa", "o": "Usar luvas e lupa. A maioria é poeira comum", "inc": false}, {"id": "a48", "d": "2027-01-15", "a": "Réplicas de conchas e folhas em gesso", "t": "Projeto", "l": "Casa", "o": "Simula a fossilização por molde", "inc": false}, {"id": "a49", "d": "2027-01-18", "a": "Altura de um prédio pela sombra", "t": "Projeto", "l": "SJC", "o": "Usa trigonometria", "inc": false}, {"id": "a50", "d": "2027-01-19", "a": "Cromatografia de canetinhas em filtro de café", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a51", "d": "2027-01-22", "a": "Atrito: tábua inclinada e ângulo de escorregamento", "t": "Projeto", "l": "Casa", "o": "Liga com Mecânica", "inc": false}, {"id": "a52", "d": "2027-01-23", "a": "Ensaio fotográfico: o bairro em 10 fotos", "t": "Projeto", "l": "SJC", "o": "", "inc": false}, {"id": "a53", "d": "2027-01-25", "a": "Colisões de bolinhas analisadas no Tracker", "t": "Projeto", "l": "Casa", "o": "Momento linear e energia", "inc": false}, {"id": "a54", "d": "2027-01-26", "a": "Queda de filtros de café e resistência do ar", "t": "Projeto", "l": "Casa", "o": "Comparar 1, 2 e 4 filtros empilhados", "inc": false}, {"id": "a55", "d": "2027-02-01", "a": "Relógio de sol de papelão", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a56", "d": "2027-02-02", "a": "Funções e derivadas no GeoGebra", "t": "Projeto", "l": "Casa", "o": "Liga com Cálculo 1", "inc": false}, {"id": "a57", "d": "2027-02-10", "a": "Mini exposição em casa com o que fizeram", "t": "Projeto", "l": "Casa", "o": "Convidar a família", "inc": false}, {"id": "a58", "d": "2026-12-15", "a": "Linha do tempo da Terra num barbante", "t": "Projeto", "l": "Casa", "o": "1 cm = 10 milhões de anos, dá 4,6 m", "inc": false}, {"id": "a59", "d": "2026-12-16", "a": "Tintas com pigmentos de terra", "t": "Projeto", "l": "Casa", "o": "Comparar cores de solos diferentes", "inc": false}, {"id": "a60", "d": "2026-12-22", "a": "Balas de cristal de açúcar", "t": "Projeto", "l": "Casa", "o": "Calda quente: cuidado com queimadura", "inc": false}, {"id": "a61", "d": "2026-12-26", "a": "Árvore genealógica da família", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a62", "d": "2026-12-29", "a": "Jogo de tabuleiro sobre as eras geológicas", "t": "Projeto", "l": "Casa", "o": "Criar regras e cartas", "inc": false}, {"id": "a63", "d": "2027-01-02", "a": "Composteira pequena em balde", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a64", "d": "2027-01-04", "a": "Germinar feijão em solos diferentes", "t": "Projeto", "l": "Casa", "o": "Medir a altura e fazer gráfico", "inc": false}, {"id": "a65", "d": "2027-01-07", "a": "Câmara escura com caixa de papelão", "t": "Projeto", "l": "Casa", "o": "Nunca olhar para o Sol por ela", "inc": false}, {"id": "a66", "d": "2027-01-11", "a": "Ponte de palitos e teste de carga", "t": "Projeto", "l": "Casa", "o": "Liga com Mecânica", "inc": false}, {"id": "a67", "d": "2027-01-14", "a": "Música com garrafas: água e frequência", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a68", "d": "2027-01-15", "a": "Massa de pão: crescimento ao longo do tempo", "t": "Projeto", "l": "Casa", "o": "Fazer o gráfico do volume", "inc": false}, {"id": "a69", "d": "2027-01-18", "a": "Stop motion explicando as placas tectônicas", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a70", "d": "2027-01-23", "a": "Foguete de garrafa PET com água e ar", "t": "Projeto", "l": "SJC", "o": "Área aberta, óculos, ninguém na frente", "inc": false}, {"id": "a71", "d": "2027-01-25", "a": "Filtro de água com areia e carvão", "t": "Projeto", "l": "Casa", "o": "A água filtrada não é para beber", "inc": false}, {"id": "a72", "d": "2027-01-28", "a": "Debate com sorteio de lado", "t": "Projeto", "l": "Casa", "o": "Cada um defende o lado que sair", "inc": false}, {"id": "a73", "d": "2027-02-01", "a": "Quiz programado em Python", "t": "Projeto", "l": "Casa", "o": "Perguntas sobre as apresentações", "inc": false}, {"id": "a74", "d": "2027-02-02", "a": "Registrar plantas e bichos no iNaturalist", "t": "Projeto", "l": "SJC", "o": "", "inc": false}, {"id": "a75", "d": "2027-02-08", "a": "Zine das férias: textos e desenhos", "t": "Projeto", "l": "Casa", "o": "", "inc": false}, {"id": "a76", "d": "2027-02-10", "a": "Carta para abrir daqui a um ano", "t": "Projeto", "l": "Casa", "o": "", "inc": false}], E=[{"w": 1, "d": "2026-12-14", "p": "Diagnóstico e álgebra: potências, fatoração, equações e inequações", "c": "—", "m": "Unidades, análise dimensional e vetores"}, {"w": 2, "d": "2026-12-21", "p": "Funções: domínio, composição, inversa, polinomiais e racionais (semana leve)", "c": "—", "m": "Cinemática em 1D"}, {"w": 3, "d": "2026-12-28", "p": "Exponencial e logaritmo (semana leve)", "c": "—", "m": "Lista de revisão de cinemática 1D"}, {"w": 4, "d": "2027-01-04", "p": "Trigonometria: círculo, identidades e equações", "c": "Ideia intuitiva de limite", "m": "Cinemática 2D e projéteis"}, {"w": 5, "d": "2027-01-11", "p": "Revisão e simulado de pré-cálculo", "c": "Limites e continuidade", "m": "Leis de Newton"}, {"w": 6, "d": "2027-01-18", "p": "—", "c": "Derivada: definição e regras básicas", "m": "Atrito e movimento circular"}, {"w": 7, "d": "2027-01-25", "p": "—", "c": "Regra da cadeia, derivação implícita, trig, exp e log", "m": "Trabalho e energia cinética"}, {"w": 8, "d": "2027-02-01", "p": "—", "c": "Aplicações: máximos, mínimos, gráficos e taxas relacionadas", "m": "Conservação de energia, momento e colisões"}, {"w": 9, "d": "2027-02-08", "p": "—", "c": "Introdução a integrais e Teorema Fundamental (Carnaval)", "m": "Rotação, torque e simulado final"}], T=[{"t": "Por que os vulcões explodem de jeitos diferentes?", "a": "Geologia", "q": "O que a viscosidade do magma tem a ver com isso?", "s": "Documentário sobre Katia e Maurice Krafft"}, {"t": "Extinções em massa", "a": "Geologia e biologia", "q": "Como um asteroide acabou com os dinossauros?", "s": "A sexta extinção, de Elizabeth Kolbert"}, {"t": "Como nascem os cristais", "a": "Geologia e química", "q": "Por que cada mineral tem uma forma?", "s": "Projeto dos cristais de sal e alúmen"}, {"t": "De onde vem a água subterrânea", "a": "Natureza", "q": "Como um poço pode secar ou ser contaminado?", "s": "Pesquisa FAPESP e Ciência Hoje"}, {"t": "A história da tabela periódica", "a": "Química", "q": "Como Mendeleiev previu elementos que ninguém conhecia?", "s": "A colher que desaparece, de Sam Kean"}, {"t": "Marie Curie e a radioatividade", "a": "Ciência e sociedade", "q": "Quais foram os ganhos e os riscos da descoberta?", "s": "Uma biografia de Marie Curie"}, {"t": "Por que o céu é azul e o pôr do sol é vermelho?", "a": "Física", "q": "Dá para imitar com lanterna, água e um pouco de leite?", "s": "Fazer o experimento e explicar"}, {"t": "A idade do universo", "a": "Astronomia", "q": "Como se mede algo que ninguém viu começar?", "s": "Cosmos, de Carl Sagan"}, {"t": "Santos Dumont e o voo", "a": "Engenharia e história", "q": "Como um avião se sustenta no ar?", "s": "Visita ao MAB"}, {"t": "Matemática na natureza", "a": "Matemática", "q": "Onde aparecem Fibonacci e os fractais?", "s": "Fotografar plantas e conchas"}, {"t": "Sócrates e a arte de perguntar", "a": "Filosofia", "q": "Perguntar pode ser perigoso?", "s": "Apologia de Sócrates ou O mundo de Sofia"}, {"t": "Semana de Arte Moderna de 1922", "a": "Arte e história", "q": "O que os artistas queriam romper?", "s": "Visita à Pinacoteca"}, {"t": "Como ler um quadro", "a": "Arte", "q": "O que muda quando sabemos quem encomendou a obra?", "s": "Ways of Seeing, de John Berger"}, {"t": "O Brasil antes de 1500", "a": "História", "q": "O que os sambaquis contam sobre quem vivia aqui?", "s": "Brasil: uma biografia e museus de arqueologia"}, {"t": "Carolina Maria de Jesus", "a": "Literatura e sociedade", "q": "O que um diário revela que a história oficial esconde?", "s": "Quarto de despejo"}, {"t": "Distopias e vigilância", "a": "Literatura e sociedade", "q": "O que de 1984 parece atual?", "s": "1984, de George Orwell"}, {"t": "A ideia de humanidade em Ailton Krenak", "a": "Filosofia e ambiente", "q": "Somos separados da natureza?", "s": "Ideias para adiar o fim do mundo"}, {"t": "Algoritmos e redes sociais", "a": "Tecnologia e sociedade", "q": "Como o aplicativo escolhe o que você vê?", "s": "Observar o próprio feed por uma semana"}, {"t": "Ilusões de óptica", "a": "Ciência do cérebro", "q": "Por que o cérebro vê o que não existe?", "s": "Montar uma coleção e testar na família"}, {"t": "A história de uma música ou estilo musical", "a": "Cultura", "q": "Como o samba ou o rock nasceram e mudaram?", "s": "Escolher um disco e pesquisar o contexto"}];
+const TY={'Apresentação':'apr','Projeto':'pro','Passeio':'pas','Campo':'cam','Documentário':'doc','Leitura':'lei','Céu':'ceu','Estudo':'est'};
+const col=t=>`var(--${TY[t]||'pro'})`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='ferias2627';
+let S={inc:{},done:{},est:{},tem:{},extra:[],off:{},loc:{},ed:{},del:{}};
+try{const r=JSON.parse(localStorage.getItem(K));if(r)S={...S,...r}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+/* ---------- sincronização com o Google Apps Script ---------- */
+const API=API_URL.trim();
+const SH=['inc','done','est','tem','extra','ed','del'];
+const blank=()=>({inc:{},done:{},est:{},tem:{},extra:[],ed:{},del:{}});
+function applyOp(T,o){
+  if(['inc','done','est','tem','del'].includes(o.k)){T[o.k]=T[o.k]||{};if(o.v===null)delete T[o.k][o.id];else T[o.k][o.id]=o.v}
+  else if(o.k==='ed'){T.ed=T.ed||{};(T.ed[o.id]=T.ed[o.id]||{})[o.f]=o.v}
+  else if(o.k==='xadd'){T.extra=T.extra||[];if(!T.extra.some(x=>x.id===o.v.id))T.extra.push(o.v)}
+  else if(o.k==='xset'){const x=(T.extra||[]).find(x=>x.id===o.id);if(x)x[o.f]=o.v}
+  else if(o.k==='undel'){T.del={}}
+  else if(o.k==='reset'||o.k==='all'){const b={...blank(),...(o.k==='all'?o.v:{})};for(const k of SH)T[k]=b[k]}
+}
+let Q=[],busy=false,tmr,lastOk=0;
+try{Q=JSON.parse(localStorage.getItem(K+'q'))||[]}catch(e){}
+const saveQ=()=>{try{localStorage.setItem(K+'q',JSON.stringify(Q))}catch(e){}};
+function op(o){applyOp(S,o);save();if(!API)return;Q.push(o);saveQ();clearTimeout(tmr);tmr=setTimeout(sync,500);st('Salvando…','w')}
+function st(m,c){const e=document.getElementById('sync');if(e){e.textContent=m;e.dataset.c=c}}
+function takeServer(R){const loc={off:S.off,loc:S.loc};for(const k of SH)S[k]=R[k]??blank()[k];Object.assign(S,loc);for(const o of Q)applyOp(S,o);save()}
+async function sync(){
+  if(!API||busy)return;busy=true;
+  const send=Q.slice();
+  try{
+    const r=send.length?await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ops:send})}):await fetch(API+'?a=get&t='+Date.now());
+    const R=await r.json();if(!R||R.erro)throw new Error(R&&R.erro);
+    Q=Q.slice(send.length);saveQ();takeServer(R.s);lastOk=Date.now();
+    st(Q.length?'Salvando…':'Sincronizado','ok');
+    const a=document.activeElement;if(!(a&&a.matches('main input:not([type=checkbox]),main textarea,main select'))&&!document.querySelector('.sheetbg'))render();
+  }catch(e){st('Sem conexão · tenta de novo','err')}
+  busy=false;if(Q.length){clearTimeout(tmr);tmr=setTimeout(sync,Q.length===send.length?8000:300)}
+}
+if(API){setInterval(()=>{if(!document.hidden&&!Q.length)sync()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',sync)}
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const START=pd('2026-12-14'),END=pd('2027-02-15');
+const all=()=>A.filter(a=>!S.del[a.id]).map(a=>({...a,...(S.ed[a.id]||{})})).concat(S.extra.filter(a=>!S.del[a.id]));
+const inc=a=>a.id in S.inc?S.inc[a.id]:a.inc;
+const vis=a=>inc(a)&&!S.off[a.t]&&!S.loc[a.l];
+const now=new Date();const today=ds(now);
+let cur=new Date(Math.max(START,new Date(now.getFullYear(),now.getMonth(),1)));cur=new Date(cur.getFullYear(),cur.getMonth(),1);
+if(cur>END)cur=new Date(2027,1,1);
+let sel=(now>=START&&now<=END)?today:'2026-12-14';
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DSEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const fmt=s=>{const d=pd(s);return `${DSEM[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}`};
+const weekOf=s=>{const d=pd(s);for(let i=E.length-1;i>=0;i--)if(d>=pd(E[i].d))return E[i];return null};
+const studyDay=s=>{const d=pd(s),w=d.getDay();return d>=START&&d<END&&w>=1&&w<=4};
+
+function prog(){
+  const ag=all().filter(inc),dn=ag.filter(a=>S.done[a.id]).length;
+  const ed=E.filter(e=>S.est[e.w]).length,tc=T.filter((t,i)=>S.tem[i]).length;
+  document.getElementById('prog').innerHTML=`<div><b>${dn}/${ag.length}</b>atividades feitas</div><div><b>${ed}/${E.length}</b>semanas de estudo</div><div><b>${tc}</b>temas escolhidos</div>`;
+}
+function filters(){
+  const types=Object.keys(TY).filter(t=>t!=='Estudo'),locs=['Casa','SJC','SP'];
+  document.getElementById('filters').innerHTML=types.map(t=>`<button class="chip" data-ft="${t}" aria-pressed="${!S.off[t]}" style="--c:${col(t)}"><span class="dot"></span>${t}</button>`).join('')+locs.map(l=>`<button class="chip" data-fl="${l}" aria-pressed="${!S.loc[l]}">${l}</button>`).join('');
+}
+function cal(){
+  const y=cur.getFullYear(),m=cur.getMonth();
+  document.getElementById('mtitle').textContent=`${MES[m]} ${y}`;
+  document.getElementById('prev').disabled=cur<=new Date(2026,11,1);
+  document.getElementById('next').disabled=cur>=new Date(2027,1,1);
+  const first=new Date(y,m,1),pad=first.getDay(),n=new Date(y,m+1,0).getDate();
+  let h=['dom','seg','ter','qua','qui','sex','sáb'].map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<pad;i++)h+='<div></div>';
+  const ev=all().filter(vis);
+  for(let d=1;d<=n;d++){
+    const s=ds(new Date(y,m,d)),dt=pd(s),inR=dt>=START&&dt<=END;
+    const its=ev.filter(a=>a.d===s);
+    const st=studyDay(s)&&!S.off['Estudo'];
+    let inner=its.map(a=>`<div class="ev${S.done[a.id]?' done':''}" style="--c:${col(a.t)}">${esc(a.a)}</div>`).join('');
+    if(st)inner+=`<div class="ev st" style="--c:var(--est)">Estudo</div>`;
+    const dots=its.map(a=>`<span class="dot" style="--c:${col(a.t)}"></span>`).join('')+(st?'<span class="dot" style="--c:transparent;border:2px dashed var(--est)"></span>':'');
+    h+=`<button class="day${inR?'':' off'}${s===today?' today':''}${s===sel?' sel':''}" data-d="${s}" aria-label="${fmt(s)}, ${its.length} atividades"><span class="n">${d}</span>${inner}<span class="dots">${dots}</span></button>`;
+  }
+  document.getElementById('grid').innerHTML=h;
+  day();
+}
+function itemHTML(a,withDate){
+  return `<div class="item" style="--c:${col(a.t)}"><input type="checkbox" data-done="${a.id}" ${S.done[a.id]?'checked':''} aria-label="Feito: ${esc(a.a)}"><div><span class="tag">${esc(a.t)}</span><span class="m">${esc(a.l)}${withDate?' · '+fmt(a.d):''}</span><div class="t">${esc(a.a)}</div>${a.o?`<div class="m">${esc(a.o)}</div>`:''}<div class="act"><button class="lnk" data-tog="${a.id}">${inc(a)?'Tirar da agenda':'Pôr na agenda'}</button><label class="lnk">Mudar data <input type="date" data-mv="${a.id}" value="${a.d}" min="2026-12-14" max="2027-02-15" style="border:0;background:transparent;font-size:16px"></label><button class="lnk" data-del="${a.id}">Excluir</button></div></div></div>`;
+}
+function day(){
+  const its=all().filter(a=>a.d===sel&&vis(a));
+  const w=weekOf(sel),st=studyDay(sel)&&w;
+  let h=`<h3>${fmt(sel)}</h3>`;
+  if(st)h+=`<div class="item" style="--c:var(--est)"><input type="checkbox" data-est="${w.w}" ${S.est[w.w]?'checked':''} aria-label="Semana ${w.w} de estudo feita"><div><span class="tag">Estudo · semana ${w.w}</span><div class="m">${[['Pré-cálculo',w.p],['Cálculo 1',w.c],['Mecânica',w.m]].filter(x=>x[1]&&x[1]!=='—').map(x=>`<b>${x[0]}:</b> ${esc(x[1])}`).join('<br>')}</div></div></div>`;
+  h+=its.length?its.map(a=>itemHTML(a)).join(''):(st?'':'<p class="empty">Dia livre.</p>');
+  h+=`<form class="add" id="addf"><input name="a" placeholder="Nova atividade neste dia" required><select name="t">${Object.keys(TY).filter(t=>t!=='Estudo').map(t=>`<option>${t}</option>`).join('')}</select><select name="l"><option>Casa</option><option>SJC</option><option>SP</option></select><button>Adicionar</button></form>`;
+  document.getElementById('daypanel').innerHTML=h;
+}
+function weeks(){
+  const ev=all().filter(vis);
+  document.getElementById('weeks').innerHTML=E.map((w,i)=>{
+    const s=pd(w.d),e=new Date(s);e.setDate(e.getDate()+6);
+    const its=ev.filter(a=>{const d=pd(a.d);return d>=s&&d<=e}).sort((x,y)=>x.d<y.d?-1:1);
+    return `<div class="panel wk"><h3>Semana ${w.w}</h3><div class="sub">${s.getDate()}/${s.getMonth()+1} a ${e.getDate()}/${e.getMonth()+1}</div><div class="stbox"><b>Estudo:</b> ${[w.p,w.c,w.m].filter(x=>x&&x!=='—').map(esc).join(' · ')}</div>${its.map(a=>itemHTML(a,1)).join('')||'<p class="empty">Nada marcado.</p>'}</div>`;
+  }).join('');
+}
+function est(){
+  document.getElementById('esttb').innerHTML=E.map(w=>{const s=pd(w.d);return `<tr class="${S.est[w.w]?'done':''}"><td class="ck"><input type="checkbox" data-est="${w.w}" ${S.est[w.w]?'checked':''} aria-label="Semana ${w.w} feita"></td><td><b>${w.w}</b> · ${s.getDate()}/${s.getMonth()+1}</td><td>${esc(w.p)}</td><td>${esc(w.c)}</td><td>${esc(w.m)}</td></tr>`}).join('');
+  document.getElementById('estbar').style.width=(E.filter(e=>S.est[e.w]).length/E.length*100)+'%';
+}
+function temas(){
+  document.getElementById('temas').innerHTML=T.map((t,i)=>`<button class="tm" data-tem="${i}" aria-pressed="${!!S.tem[i]}"><div class="a">${esc(t.a)}${S.tem[i]?' · escolhido':''}</div><div class="q">${esc(t.t)}</div><div class="p">${esc(t.q)}</div><div class="s">Por onde começar: ${esc(t.s)}</div></button>`).join('');
+}
+let sugT='Todos';
+function sug(){
+  const list=all().filter(a=>!inc(a));
+  const types=['Todos',...new Set(list.map(a=>a.t))];
+  document.getElementById('sugf').innerHTML=types.map(t=>`<button class="chip" data-sg="${t}" aria-pressed="${t===sugT}" ${t!=='Todos'?`style="--c:${col(t)}"`:''}>${t!=='Todos'?'<span class="dot"></span>':''}${t}</button>`).join('');
+  const f=list.filter(a=>sugT==='Todos'||a.t===sugT).sort((x,y)=>x.d<y.d?-1:1);
+  document.getElementById('suglist').innerHTML=f.map(a=>itemHTML(a,1)).join('')||'<p class="empty">Tudo já está na agenda.</p>';
+}
+let gF='Todos',gT='';
+const TIPOS=Object.keys(TY).filter(t=>t!=='Estudo');
+const DS=['dom','seg','ter','qua','qui','sex','sáb'];
+function ger(){
+  const q=document.getElementById('gq').value.trim().toLowerCase();
+  document.getElementById('gf').innerHTML=[['Todos','Todos'],['Na agenda','Agenda'],['Sugestões','Ideias'],['Feitos','Feitos']].map(([f,l])=>`<button data-gf="${f}" aria-pressed="${f===gF}">${l}</button>`).join('');
+  const gt=document.getElementById('gt');gt.innerHTML='<option value="">Todos os tipos</option>'+TIPOS.map(t=>`<option${t===gT?' selected':''}>${t}</option>`).join('');
+  const l=all().filter(a=>(!q||(a.a+' '+a.o+' '+a.t+' '+a.l).toLowerCase().includes(q))&&(!gT||a.t===gT)&&(gF==='Todos'||(gF==='Na agenda'&&inc(a))||(gF==='Sugestões'&&!inc(a))||(gF==='Feitos'&&S.done[a.id]))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+  const nd=Object.keys(S.del).length;
+  document.getElementById('gcount').textContent=`${l.length} atividade${l.length===1?'':'s'}${nd?` · ${nd} excluída${nd>1?'s':''}`:''}`;
+  document.getElementById('grest').hidden=!nd;
+  let h='',lm='';
+  for(const a of l){
+    const d=pd(a.d),mk=MES[d.getMonth()]+' '+d.getFullYear();
+    if(mk!==lm){h+=`<div class="gmon">${mk}</div>`;lm=mk}
+    h+=`<div class="gr${inc(a)?'':' out'}${S.done[a.id]?' dn':''}" style="--c:${col(a.t)}"><label><input type="checkbox" data-gdone="${a.id}" ${S.done[a.id]?'checked':''} aria-label="Feito"></label><button class="gopen" data-open="${a.id}"><span class="gd">${DS[d.getDay()]}<b>${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}</b></span><span class="gti">${esc(a.a)}</span><span class="gmeta"><i></i>${esc(a.t)} · ${esc(a.l)}${a.o?' · '+esc(a.o):''}</span></button><button class="gag" data-ag="${a.id}" aria-pressed="${inc(a)}">${inc(a)?'Na agenda':'Ideia'}</button></div>`;
+  }
+  document.getElementById('glist').innerHTML=h||'<p class="empty" style="padding:16px">Nada encontrado.</p>';
+}
+let ed=null;
+function sheet(id){
+  const a=id?all().find(x=>x.id===id):{id:null,d:sel,a:'',t:'Projeto',l:'Casa',o:'',inc:true};
+  ed={...a,inc:id?inc(a):true,done:id?!!S.done[id]:false};
+  const bg=document.createElement('div');bg.className='sheetbg';
+  bg.innerHTML=`<form class="sheet" role="dialog" aria-modal="true" aria-label="${id?'Editar':'Nova'} atividade">
+<h3>${id?'Editar atividade':'Nova atividade'}<button type="button" data-x aria-label="Fechar">×</button></h3>
+<label class="f">ATIVIDADE<input type="text" name="a" required value="${esc(ed.a)}" autocomplete="off"></label>
+<label class="f">DATA<div class="drow"><button type="button" data-dd="-1" aria-label="Dia anterior">‹</button><input type="date" name="d" value="${ed.d}" min="2026-12-14" max="2027-02-15" required><button type="button" data-dd="1" aria-label="Próximo dia">›</button></div></label>
+<div class="f" style="font-size:12px;font-weight:800;color:var(--mute)">TIPO<div class="pills" data-p="t" style="margin-top:4px">${TIPOS.map(t=>`<button type="button" data-v="${t}" aria-pressed="${t===ed.t}" style="--c:${col(t)}"><i></i>${t}</button>`).join('')}</div></div>
+<div class="f" style="font-size:12px;font-weight:800;color:var(--mute)">LOCAL<div class="pills" data-p="l" style="margin-top:4px">${['Casa','SJC','SP'].map(t=>`<button type="button" data-v="${t}" aria-pressed="${t===ed.l}">${t}</button>`).join('')}</div></div>
+<label class="f">OBSERVAÇÃO<input type="text" name="o" value="${esc(ed.o)}" autocomplete="off"></label>
+<div class="tg"><label><input type="checkbox" name="inc" ${ed.inc?'checked':''}>Na agenda</label><label><input type="checkbox" name="done" ${ed.done?'checked':''}>Feito</label></div>
+<div class="sact"><button class="ok">${id?'Salvar':'Adicionar'}</button>${id?'<button type="button" data-dup>Duplicar</button><button type="button" class="rm" data-rm>Excluir</button>':''}</div></form>`;
+  document.body.appendChild(bg);
+  const f=bg.querySelector('form');if(!id)f.a.focus();
+  const close=()=>{bg.remove();document.removeEventListener('keydown',esck)};
+  const esck=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esck);
+  bg.addEventListener('click',e=>{
+    if(e.target===bg||e.target.closest('[data-x]'))return close();
+    const p=e.target.closest('.pills button');if(p){const g=p.parentNode;ed[g.dataset.p]=p.dataset.v;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===p))}
+    const dd=e.target.closest('[data-dd]');if(dd){const x=pd(f.d.value||ed.d);x.setDate(x.getDate()+ +dd.dataset.dd);if(x>=START&&x<=END)f.d.value=ds(x)}
+    if(e.target.closest('[data-rm]')){close();delItem(id)}
+    if(e.target.closest('[data-dup]')){const n={id:'x'+Date.now(),d:f.d.value,a:f.a.value.trim()+' (cópia)',t:ed.t,l:ed.l,o:f.o.value.trim(),inc:f.inc.checked,x:1};op({k:'xadd',v:n});if(n.inc===false)op({k:'inc',id:n.id,v:false});close();render();toast('Cópia criada',()=>{op({k:'del',id:n.id,v:1});render()})}
+  });
+  f.addEventListener('submit',e=>{e.preventDefault();const v={a:f.a.value.trim(),d:f.d.value,t:ed.t,l:ed.l,o:f.o.value.trim()};if(!v.a||!v.d)return;
+    let nid=id;
+    if(id){for(const k in v)if(v[k]!==a[k])setF(id,k,v[k])}else{nid='x'+Date.now();op({k:'xadd',v:{id:nid,...v,inc:true,x:1}})}
+    if(f.inc.checked!==ed.inc)op({k:'inc',id:nid,v:f.inc.checked});if(f.done.checked!==ed.done)op({k:'done',id:nid,v:f.done.checked});close();render();toast(id?'Salvo':'Adicionada em '+fmt(v.d))});
+}
+function setF(id,f,v){if(S.extra.some(a=>a.id===id))op({k:'xset',id,f,v});else op({k:'ed',id,f,v})}
+let tt;
+function toast(msg,undo){document.querySelector('.toast')?.remove();clearTimeout(tt);const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(msg)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{undo();d.remove()};d.appendChild(b)}document.body.appendChild(d);tt=setTimeout(()=>d.remove(),5000)}
+function delItem(id){op({k:'del',id,v:1});render();toast('Atividade excluída',()=>{op({k:'del',id,v:null});render()})}
+const views={cal,sem:weeks,est,tem:temas,sug,ger};
+let view='cal';
+function render(){prog();views[view]()}
+function show(v){if(view!==v)scrollTo({top:0});view=v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));for(const k in views)document.getElementById('v-'+k).hidden=k!==v;render()}
+
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+document.getElementById('prev').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);cal()};
+document.getElementById('next').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);cal()};
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ft){S.off[b.dataset.ft]=!S.off[b.dataset.ft]}else{S.loc[b.dataset.fl]=!S.loc[b.dataset.fl]}save();filters();cal()});
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;sel=b.dataset.d;cal();if(innerWidth<1000)document.getElementById('daypanel').scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('sugf').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sugT=b.dataset.sg;sug()}});
+document.getElementById('temas').addEventListener('click',e=>{const b=e.target.closest('[data-tem]');if(!b)return;const i=b.dataset.tem;op({k:'tem',id:i,v:!S.tem[i]});render()});
+function boom(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const p=document.createElement('i');const a=Math.random()*6.28,v=40+Math.random()*70;p.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:8px;height:8px;border-radius:${i%2?'50%':'2px'};background:${i%2?'#ff3d8b':'#12a05f'};pointer-events:none;z-index:99;transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .7s`;document.body.appendChild(p);requestAnimationFrame(()=>{p.style.transform=`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+30}px) rotate(${v*4}deg)`;p.style.opacity=0});setTimeout(()=>p.remove(),750)}}
+const find=id=>all().find(a=>a.id===id);
+document.querySelector('main').addEventListener('change',e=>{
+  const t=e.target,ds_=t.dataset;
+  if(ds_.done){op({k:'done',id:ds_.done,v:t.checked});if(t.checked)boom(t)}
+  else if(ds_.est){op({k:'est',id:ds_.est,v:t.checked});if(t.checked)boom(t)}
+  else if(ds_.mv&&t.value){setF(ds_.mv,'d',t.value)}
+  else return;
+  save();render();
+});
+document.querySelector('main').addEventListener('click',e=>{
+  const b=e.target.closest('[data-tog],[data-del]');if(!b)return;
+  if(b.dataset.tog){const a=find(b.dataset.tog);op({k:'inc',id:a.id,v:!inc(a)})}
+  else{delItem(b.dataset.del);return}
+  save();render();
+});
+document.querySelector('main').addEventListener('submit',e=>{
+  if(e.target.id!=='addf')return;e.preventDefault();
+  const f=new FormData(e.target);
+  op({k:'xadd',v:{id:'x'+Date.now(),d:sel,a:String(f.get('a')).trim(),t:f.get('t'),l:f.get('l'),o:'',inc:true,x:1}});
+  render();
+});
+if(S.mv){for(const k in S.mv)if(!S.extra.some(a=>a.id===k))op({k:'ed',id:k,f:'d',v:S.mv[k]});delete S.mv;save()}
+document.getElementById('gq').addEventListener('input',ger);
+document.getElementById('gt').addEventListener('change',e=>{gT=e.target.value;ger()});
+document.getElementById('gnew').onclick=()=>sheet(null);
+document.getElementById('grest').onclick=()=>{op({k:'undel'});render()};
+document.getElementById('v-ger').addEventListener('click',e=>{const b=e.target.closest('[data-gf],[data-open],[data-ag]');if(!b)return;
+  if(b.dataset.gf){gF=b.dataset.gf;ger()}else if(b.dataset.open)sheet(b.dataset.open);else{const id=b.dataset.ag,a=all().find(x=>x.id===id);op({k:'inc',id,v:!inc(a)});render()}});
+document.getElementById('v-ger').addEventListener('change',e=>{const id=e.target.dataset.gdone;if(!id)return;op({k:'done',id,v:e.target.checked});if(e.target.checked)boom(e.target);render()});
+const bmsg=m=>document.getElementById('bmsg').textContent=m;
+document.getElementById('bcopy').onclick=async()=>{const s=JSON.stringify(S);const ta=document.getElementById('btxt');ta.value=s;try{await navigator.clipboard.writeText(s);bmsg('Backup copiado. Agora cole no outro celular.')}catch(e){ta.select();bmsg('Não deu para copiar sozinho: o texto está na caixa, selecione e copie.')}};
+document.getElementById('bload').onclick=()=>{try{const r=JSON.parse(document.getElementById('btxt').value);if(typeof r!=='object'||!r)throw 0;const v={};for(const k of SH)if(r[k])v[k]=r[k];op({k:'all',v});render();bmsg('Backup carregado.')}catch(e){bmsg('Esse texto não é um backup válido.')}};
+let rs=0;document.getElementById('breset').onclick=e=>{if(!rs){rs=1;e.target.textContent='Toque de novo para apagar tudo';setTimeout(()=>{rs=0;e.target.textContent='Recomeçar'},4000);return}op({k:'reset'});rs=0;e.target.textContent='Recomeçar';render();bmsg('Tudo voltou ao original da planilha.')};
+filters();show('cal');
+if(API){st('Conectando…','w');sync()}else st('Só neste aparelho','w');
+}
+</script>
+</body>
+</html>
