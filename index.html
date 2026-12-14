@@ -33,7 +33,7 @@ header h1{font-size:clamp(36px,7vw,58px);text-shadow:4px 4px 0 #ff3d8b}
 
 header p{margin:6px 0 0;opacity:.85}
 .prog{display:flex;gap:18px;flex-wrap:wrap}
-.prog div{font-size:13px;background:#fff;color:#0e3b2a;border:3px solid #0e3b2a;border-radius:18px;padding:8px 14px;box-shadow:4px 4px 0 #0e3b2a;transform:rotate(var(--r,0deg))}.prog div:nth-child(1){--r:-2deg}.prog div:nth-child(2){--r:1.5deg;background:#ffc7dd}.prog div:nth-child(3){--r:-1deg;background:#c9f2d9}.prog b{display:block;font:700 26px Fredoka,sans-serif}
+.prog div{font-size:13px;background:#fff;color:#0e3b2a;border:3px solid #0e3b2a;border-radius:18px;padding:8px 14px;box-shadow:4px 4px 0 #0e3b2a;transform:rotate(var(--r,0deg))}.prog div:nth-child(1){--r:-2deg}.prog div:nth-child(2){--r:1.5deg;background:#ffc7dd}.prog div:nth-child(3){--r:-1deg;background:#c9f2d9}.prog div:nth-child(4){--r:2deg;background:#fff}.prog b{display:block;font:700 26px Fredoka,sans-serif}
 nav.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
 nav.tabs button{flex:none;border:3px solid transparent;border-bottom:0;background:transparent;color:#fff;padding:12px 18px;min-height:48px;border-radius:18px 18px 0 0;cursor:pointer;font:600 17px Fredoka,sans-serif}
 nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:#0e3b2a}
@@ -48,7 +48,7 @@ nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);border
     <button role="tab" data-v="sem" aria-selected="false">Semanas</button>
     <button role="tab" data-v="est" aria-selected="false">Estudos</button>
     <button role="tab" data-v="tem" aria-selected="false">Temas</button>
-    <button role="tab" data-v="sug" aria-selected="false">Ideias</button>
+    <button role="tab" data-v="bib" aria-selected="false">Biblioteca</button>
     <button role="tab" data-v="ger" aria-selected="false">Gerenciar</button>
   </nav>
 </div></header>
@@ -223,6 +223,40 @@ tr.done td:not(.ck){opacity:.5;text-decoration:line-through}
   </details>
 </section>
 
+<style>
+.bfil{display:grid;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.bfil .grow1 input{border:2.5px solid var(--line);border-radius:99px}
+.bgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));margin-top:6px}
+.bc{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px;box-shadow:5px 5px 0 var(--c);display:flex;flex-direction:column;gap:6px}
+.bc.visto{opacity:.75}
+.bh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute);font-weight:700}
+.bh .tag{margin:0}
+.en{border:2px solid var(--line);border-radius:6px;padding:0 5px;font-size:11px;color:var(--ink)}
+.btt{font:700 19px/1.15 Fredoka,sans-serif}
+.bc.visto .btt{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:3px}
+.bau{font-size:14px;color:var(--mute);font-weight:700}
+.bno{font-size:14.5px}
+.bst{display:flex;border:2.5px solid var(--line);border-radius:12px;overflow:hidden;margin-top:auto}
+.bst button{flex:1;border:0;background:transparent;min-height:40px;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--ink)}
+.bst button+button{border-left:2.5px solid var(--line)}
+.bst button[aria-pressed=true]{background:var(--c);color:#fff}
+.bac{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bac a{color:var(--ink);text-decoration:none}
+.bac select{font-size:14px;min-height:36px;border:2px solid var(--line);border-radius:99px;background:var(--gr2);font-weight:700;padding:0 8px;max-width:100%}
+.bdl{margin-left:auto;border:0;background:transparent;color:var(--mute);font-weight:800;cursor:pointer;min-height:36px;text-decoration:underline}
+.bsum{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:700}
+.bsum span b{color:var(--ink)}
+</style>
+<section id="v-bib" hidden>
+  <div class="bfil">
+    <div class="grow1"><input id="bq" type="search" placeholder="Buscar título, autor ou assunto…" aria-label="Buscar na biblioteca"><button class="gnew" id="bnew" style="background:var(--pink)">+ Adicionar</button></div>
+    <div class="seg" id="bk"></div>
+    <div class="seg" id="bs"></div><select class="gsel" id="ba" aria-label="Filtrar por área"></select>
+    <div class="bsum" id="bsum"></div>
+  </div>
+  <div class="bgrid" id="blist"></div>
+</section>
+
 <section id="v-sug" hidden>
   <p class="note" style="margin:0 0 12px">Ideias que ainda não estão na agenda. Toque em “Pôr na agenda” para que apareçam no calendário.</p>
   <div class="bar" id="sugf"></div>
@@ -234,11 +268,11 @@ tr.done td:not(.ck){opacity:.5;text-decoration:line-through}
 @media(max-width:700px){
 header{padding:14px 0 16px}header::after{width:120px;height:120px;right:-30px;top:-30px}
 header h1{font-size:32px;text-shadow:3px 3px 0 #ff3d8b}header .doodle{font-size:18px}header p{font-size:13px;margin-top:2px}
-.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
 .prog div{border-width:2px;box-shadow:2px 2px 0 #0e3b2a;padding:6px 8px;font-size:11px;line-height:1.2;border-radius:12px}
 .prog b{font-size:20px!important}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;background:#0e3b2a;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow:visible;border-top:3px solid #ff3d8b}
-nav.tabs button{flex:1;min-width:0;padding:0 2px;min-height:48px;border:0;border-radius:12px;font-size:12px;color:#ffc7dd}
+nav.tabs button{flex:1 1 auto;min-width:0;padding:0 4px;min-height:48px;border:0;border-radius:12px;font-size:11.5px;color:#ffc7dd;letter-spacing:-.01em}
 nav.tabs button[aria-selected=true]{background:#ff3d8b;color:#fff;border:0}
 body{padding-bottom:84px}
 #filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}
@@ -263,21 +297,130 @@ const A=[{"id": "a0", "d": "2026-12-14", "a": "Chuva de meteoros Geminídeas", "
 const TY={'Apresentação':'apr','Projeto':'pro','Passeio':'pas','Campo':'cam','Documentário':'doc','Leitura':'lei','Céu':'ceu','Estudo':'est'};
 const col=t=>`var(--${TY[t]||'pro'})`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=[
+// [id, tipo, título, autor e ano, área, por que ler/ver, inglês?, link direto]
+['l1','Livro','Uma breve história de quase tudo','Bill Bryson, 2003','Ciência em geral','Do Big Bang às placas tectônicas, com humor. Ótimo para tirar temas de apresentação.'],
+['l2','Livro','A sexta extinção','Elizabeth Kolbert, 2014','Geologia e natureza','Liga as extinções do passado com a que está acontecendo agora. Ponto de partida do tema Extinções em massa.'],
+['l3','Livro','Viagem ao centro da Terra','Júlio Verne, 1864','Literatura e sociedade','Aventura clássica dentro de um vulcão. Bom para comparar a geologia da época com a de hoje.'],
+['l4','Livro','A colher que desaparece','Sam Kean, 2010','Química','Histórias curiosas por trás de cada elemento da tabela periódica.'],
+['l5','Livro','Os botões de Napoleão','Penny Le Couteur e Jay Burreson, 2003','Química','Dezessete moléculas que mudaram a história. Cada capítulo rende uma apresentação.'],
+['l6','Livro','Tio Tungstênio','Oliver Sacks, 2001','Química','Memórias de infância de um neurologista apaixonado por química e metais.'],
+['l7','Livro','Cosmos','Carl Sagan, 1980','Física e astronomia','O clássico de divulgação sobre o universo e o nosso lugar nele.'],
+['l8','Livro','O mundo assombrado pelos demônios','Carl Sagan, 1995','Ciência em geral','Como pensar como cientista e não cair em pseudociência.'],
+['l9','Livro','Pálido ponto azul','Carl Sagan, 1994','Física e astronomia','O futuro da humanidade no espaço, a partir da famosa foto da Voyager.'],
+['l10','Livro','Breves respostas para as grandes questões','Stephen Hawking, 2018','Física e astronomia','Capítulos curtos sobre buracos negros, tempo e o futuro.'],
+['l11','Livro','Sete breves lições de física','Carlo Rovelli, 2014','Física e astronomia','Relatividade e física quântica em poucas páginas. Lê-se num fim de semana.'],
+['l12','Livro','Deve ser brincadeira, Sr. Feynman!','Richard Feynman, 1985','Física e astronomia','Histórias divertidas de um dos maiores físicos do século XX.'],
+['l13','Livro','The Feynman Lectures on Physics','Richard Feynman, 1963','Física e astronomia','Curso de física de Caltech, grátis no site oficial. O volume 1 acompanha o estudo de Mecânica.',1,'https://www.feynmanlectures.caltech.edu/'],
+['l14','Livro','Calculus Made Easy','Silvanus P. Thompson, 1910','Matemática','Livro antigo e gratuito que explica o cálculo sem medo. Acompanha o estudo de Cálculo 1.',1],
+['l15','Livro','O último teorema de Fermat','Simon Singh, 1997','Matemática','A história de um problema que levou 350 anos para ser resolvido.'],
+['l16','Livro','O homem que calculava','Malba Tahan, 1938','Matemática','Problemas de matemática contados como histórias. Clássico brasileiro.'],
+['l17','Livro','Planolândia','Edwin A. Abbott, 1884','Matemática','Uma terra de duas dimensões. Faz pensar sobre dimensões e geometria.'],
+['l18','Livro','O andar do bêbado','Leonard Mlodinow, 2008','Matemática','Como o acaso e a probabilidade governam a vida.'],
+['l19','Livro','O gene','Siddhartha Mukherjee, 2016','Ciência em geral','A história da genética, de Mendel à edição de DNA.'],
+['l20','Livro','A estrutura das revoluções científicas','Thomas Kuhn, 1962','Filosofia','Como a ciência muda de ideia. Mais denso; bom para ler em dupla.'],
+['l21','Livro','Sapiens','Yuval Noah Harari, 2011','História','Uma história da humanidade em grandes saltos.'],
+['l22','Livro','Armas, germes e aço','Jared Diamond, 1997','História','Por que algumas sociedades dominaram outras? A geografia tem muito a ver.'],
+['l23','Livro','1491','Charles C. Mann, 2005','História','As Américas antes de Colombo, muito mais povoadas do que se pensava.'],
+['l24','Livro','Brasil: uma biografia','Lilia Schwarcz e Heloisa Starling, 2015','História','A história do Brasil contada de forma viva. Ponto de partida do tema O Brasil antes de 1500.'],
+['l25','Livro','O povo brasileiro','Darcy Ribeiro, 1995','História','Como se formou o povo brasileiro.'],
+['l26','Livro','Breve história do mundo','E. H. Gombrich, 1936','História','Escrito para jovens, cobre da pré-história ao século XX.'],
+['l27','Livro','A queda do céu','Davi Kopenawa e Bruce Albert, 2015','Filosofia','O pensamento de um xamã yanomami sobre a floresta e os brancos.'],
+['l28','Livro','Ideias para adiar o fim do mundo','Ailton Krenak, 2019','Filosofia','Curto e forte. Ponto de partida do tema sobre Ailton Krenak.'],
+['l29','Livro','O mundo de Sofia','Jostein Gaarder, 1991','Filosofia','Um romance que percorre toda a história da filosofia.'],
+['l30','Livro','Apologia de Sócrates','Platão, séc. IV a.C.','Filosofia','A defesa de Sócrates no julgamento. Curto e ótimo para debate.'],
+['l31','Livro','A história da arte','E. H. Gombrich, 1950','Arte','O livro mais lido sobre história da arte. Bom para consultar antes de museus.'],
+['l32','Livro','Modos de ver','John Berger, 1972','Arte','Como olhamos para imagens e quem decide o que vemos. Ponto de partida do tema Como ler um quadro.'],
+['l33','Livro','Quarto de despejo','Carolina Maria de Jesus, 1960','Literatura e sociedade','O diário de uma catadora na favela do Canindé, em São Paulo.'],
+['l34','Livro','1984','George Orwell, 1949','Literatura e sociedade','Vigilância e controle da verdade. Ponto de partida do tema Distopias.'],
+['l35','Livro','Admirável mundo novo','Aldous Huxley, 1932','Literatura e sociedade','Distopia em que todos são felizes à força. Boa dupla com 1984.'],
+['l36','Livro','Fahrenheit 451','Ray Bradbury, 1953','Literatura e sociedade','Uma sociedade que queima livros. Curto.'],
+['l37','Livro','Frankenstein','Mary Shelley, 1818','Literatura e sociedade','Ciência, responsabilidade e o que nos torna humanos.'],
+['l38','Livro','Vidas secas','Graciliano Ramos, 1938','Literatura e sociedade','A seca no sertão e uma família em fuga.'],
+['l39','Livro','O alienista','Machado de Assis, 1882','Literatura e sociedade','Novela curta sobre ciência, poder e loucura. Ótima para o clube de leitura.'],
+['l40','Livro','A hora da estrela','Clarice Lispector, 1977','Literatura e sociedade','A história de Macabéa. Curto e marcante.'],
+['l41','Livro','Torto arado','Itamar Vieira Junior, 2019','Literatura e sociedade','Duas irmãs no sertão baiano, terra e herança.'],
+['l42','Livro','Perdido em Marte','Andy Weir, 2011','Literatura e sociedade','Sobreviver em Marte usando química e física de verdade.'],
+['l43','Livro','Contato','Carl Sagan, 1985','Literatura e sociedade','Ficção científica sobre o primeiro sinal de vida fora da Terra.'],
+['d1','Documentário','Cosmos: uma odisseia do espaço-tempo','Neil deGrasse Tyson, 2014 (série)','Física e astronomia','Versão moderna da série de Sagan. Episódios independentes.'],
+['d2','Documentário','Cosmos: uma viagem pessoal','Carl Sagan, 1980 (série)','Física e astronomia','A série original que inspirou gerações.'],
+['d3','Documentário','Vulcões: a tragédia de Katia e Maurice Krafft','Sara Dosa, 2022','Geologia e natureza','O casal que filmava vulcões de perto. Já está na agenda.'],
+['d4','Documentário','O sal da terra','Wim Wenders e Juliano Ribeiro Salgado, 2014','Arte','A obra do fotógrafo Sebastião Salgado. Já está na agenda.'],
+['d5','Documentário','Planeta Terra II','BBC, 2016 (série)','Geologia e natureza','Ilhas, montanhas, selvas, desertos e cidades. Imagens incríveis.'],
+['d6','Documentário','Nosso planeta','2019 (série)','Geologia e natureza','Ecossistemas do mundo e como estão mudando.'],
+['d7','Documentário','Em busca dos corais','Jeff Orlowski, 2017','Geologia e natureza','O branqueamento dos corais registrado em tempo real.'],
+['d8','Documentário','Uma verdade inconveniente','Davis Guggenheim, 2006','Geologia e natureza','O aquecimento global explicado com gráficos.'],
+['d9','Documentário','Particle Fever','Mark Levinson, 2013','Física e astronomia','Os bastidores da busca do bóson de Higgs no LHC.',1],
+['d10','Documentário','The Farthest','Emer Reynolds, 2017','Física e astronomia','A história das sondas Voyager, que já saíram do Sistema Solar.',1],
+['d11','Documentário','Apollo 11','Todd Douglas Miller, 2019','Física e astronomia','Feito só com imagens originais da missão à Lua.'],
+['d12','Documentário','Free Solo','Jimmy Chin e Elizabeth Chai Vasarhelyi, 2018','Geologia e natureza','Uma escalada sem corda pela parede de granito de El Capitan.'],
+['d13','Documentário','AlphaGo','Greg Kohs, 2017','Tecnologia e sociedade','Uma inteligência artificial enfrenta o campeão mundial de Go.'],
+['d14','Documentário','O dilema das redes','Jeff Orlowski, 2020','Tecnologia e sociedade','Como os algoritmos das redes prendem a atenção. Liga com o tema Algoritmos e redes sociais.'],
+['d15','Documentário','Ilha das Flores','Jorge Furtado, 1989 (curta)','Literatura e sociedade','Curta de 13 minutos que segue um tomate até o lixão. Rende um ótimo debate.'],
+['d16','Documentário','Lixo extraordinário','Lucy Walker, 2010','Arte','Vik Muniz transforma catadores e lixo em arte.'],
+['d17','Documentário','Edifício Master','Eduardo Coutinho, 2002','Literatura e sociedade','Moradores de um prédio em Copacabana contam suas vidas.'],
+['d18','Documentário','Janela da alma','João Jardim e Walter Carvalho, 2001','Filosofia','Pessoas com diferentes graus de visão falam sobre o olhar.'],
+['d19','Documentário','Exit Through the Gift Shop','Banksy, 2010','Arte','Arte de rua e o que faz algo valer como arte.',1],
+['d20','Documentário','Quanto tempo o tempo tem','Adriana Dutra, 2015','Filosofia','Cientistas e pensadores falam sobre o tempo.'],
+['d21','Documentário','Essence of Calculus','3Blue1Brown, 2017 (vídeos)','Matemática','Série curta e muito visual sobre derivadas e integrais. Acompanha Cálculo 1.',1],
+['f1','Filme','Estrelas além do tempo','Theodore Melfi, 2016','Matemática','As matemáticas negras da NASA que calcularam as órbitas.'],
+['f2','Filme','O jogo da imitação','Morten Tyldum, 2014','Tecnologia e sociedade','Alan Turing e a quebra do código Enigma.'],
+['f3','Filme','A teoria de tudo','James Marsh, 2014','Física e astronomia','A vida de Stephen Hawking.'],
+['f4','Filme','Interestelar','Christopher Nolan, 2014','Física e astronomia','Buracos negros e dilatação do tempo. Rende discussão de física.'],
+['f5','Filme','Perdido em Marte','Ridley Scott, 2015','Física e astronomia','Adaptação do livro. Dá para ver depois de ler e comparar.'],
+['f6','Filme','Contato','Robert Zemeckis, 1997','Física e astronomia','Adaptação do livro de Sagan.'],
+['f7','Filme','Gattaca','Andrew Niccol, 1997','Ciência em geral','Uma sociedade que escolhe pessoas pelos genes.'],
+['f8','Filme','O céu de outubro','Joe Johnston, 1999','Física e astronomia','Jovens de uma cidade mineira constroem foguetes. Combina com o projeto do foguete de garrafa.'],
+['f9','Filme','Apollo 13','Ron Howard, 1995','Física e astronomia','Engenharia para salvar uma missão à Lua.'],
+['f10','Filme','O homem que viu o infinito','Matthew Brown, 2015','Matemática','O gênio indiano Ramanujan em Cambridge.'],
+['f11','Filme','Radioactive','Marjane Satrapi, 2019','Química','Marie Curie e a radioatividade. Liga com o tema Marie Curie.'],
+['f12','Filme','A chegada','Denis Villeneuve, 2016','Filosofia','Linguagem, tempo e comunicação com alienígenas.'],
+['f13','Filme','O menino que descobriu o vento','Chiwetel Ejiofor, 2019','Tecnologia e sociedade','Um garoto do Malaui constrói um moinho de vento com sucata.'],
+['f14','Filme','Gênio indomável','Gus Van Sant, 1997','Matemática','Um jovem faxineiro que resolve problemas de matemática do MIT.'],
+['f15','Filme','Sociedade dos poetas mortos','Peter Weir, 1989','Literatura e sociedade','Um professor que ensina a pensar por conta própria.'],
+['f16','Filme','O nome da rosa','Jean-Jacques Annaud, 1986','História','Mistério numa abadia medieval, com biblioteca e filosofia.'],
+['f17','Filme','Central do Brasil','Walter Salles, 1998','Literatura e sociedade','Uma escrevedora de cartas e um menino atravessam o Brasil.'],
+['f18','Filme','Que horas ela volta?','Anna Muylaert, 2015','Literatura e sociedade','Classe social e trabalho doméstico em São Paulo.'],
+['f19','Filme','Ainda estou aqui','Walter Salles, 2024','História','A família de Rubens Paiva durante a ditadura militar.'],
+['f20','Filme','O auto da compadecida','Guel Arraes, 2000','Literatura e sociedade','Comédia baseada na peça de Ariano Suassuna.'],
+['f21','Filme','Nise: o coração da loucura','Roberto Berliner, 2015','Arte','Nise da Silveira e a arte como tratamento.'],
+['f22','Filme','Wall-E','Andrew Stanton, 2008','Tecnologia e sociedade','Consumo, lixo e tecnologia, em animação.'],
+['a1','Artigo','Cargo Cult Science','Richard Feynman, 1974','Ciência em geral','Discurso sobre honestidade científica e como não enganar a si mesmo.',1],
+['a2','Artigo','The Relativity of Wrong','Isaac Asimov, 1989','Ciência em geral','Por que "a Terra é redonda" e "a Terra é plana" não estão igualmente erradas.',1],
+['a3',"Artigo","A Mathematician's Lament",'Paul Lockhart, 2002','Matemática','Crítica a como a matemática é ensinada na escola, e o que ela poderia ser.',1],
+['a4','Artigo','The Unreasonable Effectiveness of Mathematics in the Natural Sciences','Eugene Wigner, 1960','Matemática','Por que a matemática descreve tão bem o mundo físico?',1],
+['a5','Artigo',"There's Plenty of Room at the Bottom",'Richard Feynman, 1959','Física e astronomia','A palestra que previu a nanotecnologia.',1],
+['a6','Artigo','Computing Machinery and Intelligence','Alan Turing, 1950','Tecnologia e sociedade','O artigo do teste de Turing: máquinas podem pensar?',1],
+['a7','Artigo','As We May Think','Vannevar Bush, 1945','Tecnologia e sociedade','Um texto de 1945 que imaginou algo parecido com a internet.',1],
+['a8','Artigo','Radium and the New Concepts in Chemistry','Marie Curie, 1911','Química','A conferência do segundo Nobel de Marie Curie.',1],
+['a9','Artigo','Resposta à pergunta: o que é esclarecimento?','Immanuel Kant, 1784','Filosofia','"Ouse saber": um texto curto e famoso sobre pensar por conta própria.'],
+['a10','Artigo','O mito da caverna','Platão, A República, livro VII','Filosofia','A alegoria mais famosa da filosofia. Lê-se em meia hora.'],
+['a11','Artigo','Ciência como vocação','Max Weber, 1917','Filosofia','O que significa dedicar a vida à ciência.'],
+['a12','Artigo','Dos canibais','Michel de Montaigne, 1580','História','Ensaio sobre os povos do Brasil, escrito por um francês no século XVI.'],
+['a13','Artigo','Carta de Pero Vaz de Caminha','Pero Vaz de Caminha, 1500','História','O primeiro relato escrito sobre o Brasil. Bom par com Dos canibais.'],
+['a14','Artigo','Socrates (Stanford Encyclopedia of Philosophy)','Debra Nails, verbete','Filosofia','Verbete de enciclopédia acadêmica sobre Sócrates. Liga com o tema Sócrates.',1,'https://plato.stanford.edu/entries/socrates/'],
+['a15','Artigo','Astronomy Picture of the Day','NASA, site diário','Física e astronomia','Uma foto do espaço por dia, explicada por astrônomos.',1,'https://apod.nasa.gov/'],
+['a16','Artigo','Quanta Magazine','revista on-line','Ciência em geral','Reportagens sobre matemática, física e biologia de ponta.',1,'https://www.quantamagazine.org/'],
+['a17','Artigo','Khan Academy em português','cursos gratuitos','Matemática','Aulas e exercícios de pré-cálculo, cálculo e física para o cronograma de estudos.',0,'https://pt.khanacademy.org/'],
+['a18','Artigo','Revista Pesquisa FAPESP: aquífero Guarani','reportagens','Geologia e natureza','Reportagens de ciência brasileira. Liga com o tema da água subterrânea.']
+];
+
 const K='ferias2627';
-let S={inc:{},done:{},est:{},tem:{},extra:[],off:{},loc:{},ed:{},del:{}};
+let S={inc:{},done:{},est:{},tem:{},extra:[],off:{},loc:{},ed:{},del:{},bib:{},bx:[],bdel:{}};
 try{const r=JSON.parse(localStorage.getItem(K));if(r)S={...S,...r}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 /* ---------- sincronização com o Google Apps Script ---------- */
 const API=API_URL.trim();
-const SH=['inc','done','est','tem','extra','ed','del'];
-const blank=()=>({inc:{},done:{},est:{},tem:{},extra:[],ed:{},del:{}});
+const SH=['inc','done','est','tem','extra','ed','del','bib','bx','bdel'];
+const blank=()=>({inc:{},done:{},est:{},tem:{},extra:[],ed:{},del:{},bib:{},bx:[],bdel:{}});
 function applyOp(T,o){
-  if(['inc','done','est','tem','del'].includes(o.k)){T[o.k]=T[o.k]||{};if(o.v===null)delete T[o.k][o.id];else T[o.k][o.id]=o.v}
-  else if(o.k==='ed'){T.ed=T.ed||{};(T.ed[o.id]=T.ed[o.id]||{})[o.f]=o.v}
-  else if(o.k==='xadd'){T.extra=T.extra||[];if(!T.extra.some(x=>x.id===o.v.id))T.extra.push(o.v)}
-  else if(o.k==='xset'){const x=(T.extra||[]).find(x=>x.id===o.id);if(x)x[o.f]=o.v}
-  else if(o.k==='undel'){T.del={}}
+  const L=o.l||'extra';
+  if(o.k==='ed'){T.ed=T.ed||{};(T.ed[o.id]=T.ed[o.id]||{})[o.f]=o.v}
+  else if(o.k==='xadd'){T[L]=T[L]||[];if(!T[L].some(x=>x.id===o.v.id))T[L].push(o.v)}
+  else if(o.k==='xset'){const x=(T[L]||[]).find(x=>x.id===o.id);if(x)x[o.f]=o.v}
+  else if(o.k==='undel'){T[o.m||'del']={}}
   else if(o.k==='reset'||o.k==='all'){const b={...blank(),...(o.k==='all'?o.v:{})};for(const k of SH)T[k]=b[k]}
+  else if(/^[a-z]+$/.test(o.k)){if(!T[o.k]||typeof T[o.k]!=='object'||Array.isArray(T[o.k]))T[o.k]={};if(o.v===null)delete T[o.k][o.id];else T[o.k][o.id]=o.v}
 }
 let Q=[],busy=false,tmr,lastOk=0;
 try{Q=JSON.parse(localStorage.getItem(K+'q'))||[]}catch(e){}
@@ -317,7 +460,7 @@ const studyDay=s=>{const d=pd(s),w=d.getDay();return d>=START&&d<END&&w>=1&&w<=4
 function prog(){
   const ag=all().filter(inc),dn=ag.filter(a=>S.done[a.id]).length;
   const ed=E.filter(e=>S.est[e.w]).length,tc=T.filter((t,i)=>S.tem[i]).length;
-  document.getElementById('prog').innerHTML=`<div><b>${dn}/${ag.length}</b>atividades feitas</div><div><b>${ed}/${E.length}</b>semanas de estudo</div><div><b>${tc}</b>temas escolhidos</div>`;
+  document.getElementById('prog').innerHTML=`<div><b>${dn}/${ag.length}</b>atividades feitas</div><div><b>${ed}/${E.length}</b>semanas de estudo</div><div><b>${bAll().filter(b=>S.bib[b.id]==='visto').length}</b>livros e filmes vistos</div><div><b>${tc}</b>temas escolhidos</div>`;
 }
 function filters(){
   const types=Object.keys(TY).filter(t=>t!=='Estudo'),locs=['Casa','SJC','SP'];
@@ -432,7 +575,49 @@ function setF(id,f,v){if(S.extra.some(a=>a.id===id))op({k:'xset',id,f,v});else o
 let tt;
 function toast(msg,undo){document.querySelector('.toast')?.remove();clearTimeout(tt);const d=document.createElement('div');d.className='toast';d.innerHTML=`<span>${esc(msg)}</span>`;if(undo){const b=document.createElement('button');b.textContent='Desfazer';b.onclick=()=>{undo();d.remove()};d.appendChild(b)}document.body.appendChild(d);tt=setTimeout(()=>d.remove(),5000)}
 function delItem(id){op({k:'del',id,v:1});render();toast('Atividade excluída',()=>{op({k:'del',id,v:null});render()})}
-const views={cal,sem:weeks,est,tem:temas,sug,ger};
+let bK='Tudo',bS='Todos',bA='';
+const BK={Livro:'#ff3d8b',Documentário:'#12a05f',Filme:'#0e5c3c',Artigo:'#c2186b'};
+const BKL=[['Tudo','Tudo'],['Livro','Livros'],['Documentário','Docs'],['Filme','Filmes'],['Artigo','Artigos']];
+const BST=[['quero','Quero'],['vendo','Lendo/vendo'],['visto','Visto ✓']];
+const BAREAS=[...new Set(B.map(b=>b[4]))].sort();
+const bAll=()=>B.filter(b=>!S.bdel[b[0]]).map(b=>({id:b[0],k:b[1],t:b[2],a:b[3],ar:b[4],n:b[5],en:!!b[6],u:b[7]||''})).concat((S.bx||[]).filter(b=>!S.bdel[b.id]));
+const bURL=b=>b.u||('https://www.google.com/search?q='+encodeURIComponent(b.t+' '+b.a.replace(/,.*$/,'')));
+const clubes=()=>all().filter(a=>/^Clube de leitura/i.test(a.a)).sort((x,y)=>x.d<y.d?-1:1);
+function bib(){
+  const q=document.getElementById('bq').value.trim().toLowerCase();
+  document.getElementById('bk').innerHTML=BKL.map(([k,l])=>`<button data-bk="${k}" aria-pressed="${k===bK}">${l}</button>`).join('');
+  document.getElementById('bs').innerHTML=[['Todos','Todos'],['quero','Quero'],['vendo','Lendo'],['visto','Vistos'],['','Sem marca']].map(([k,l])=>`<button data-bs="${k}" aria-pressed="${k===bS}">${l}</button>`).join('');
+  const areas=[...new Set(BAREAS.concat(bAll().map(b=>b.ar)))].sort();
+  document.getElementById('ba').innerHTML='<option value="">Todas as áreas</option>'+areas.map(a=>`<option${a===bA?' selected':''}>${esc(a)}</option>`).join('');
+  const al=bAll(),cnt=s=>al.filter(b=>(S.bib[b.id]||'')===s).length;
+  document.getElementById('bsum').innerHTML=`<span><b>${al.length}</b> na lista</span><span>· <b>${cnt('quero')}</b> quero</span><span>· <b>${cnt('vendo')}</b> lendo/vendo</span><span>· <b>${cnt('visto')}</b> vistos</span>`;
+  const l=al.filter(b=>(bK==='Tudo'||b.k===bK)&&(!bA||b.ar===bA)&&(bS==='Todos'||(S.bib[b.id]||'')===bS)&&(!q||(b.t+' '+b.a+' '+b.ar+' '+b.n).toLowerCase().includes(q)));
+  const cl=clubes();
+  document.getElementById('blist').innerHTML=l.map(b=>{const s=S.bib[b.id]||'';const inCl=cl.find(c=>(c.o||'').includes(b.t));
+    return `<div class="bc${s==='visto'?' visto':''}" style="--c:${BK[b.k]||'#ff3d8b'}"><div class="bh"><span class="tag" style="--c:${BK[b.k]||'#ff3d8b'}">${esc(b.k)}</span>${esc(b.ar)}${b.en?'<span class="en">EN</span>':''}${inCl?`<span>· no clube ${esc(inCl.a.replace(/^Clube de leitura:\s*/i,''))}</span>`:''}</div>
+<div class="btt">${esc(b.t)}</div><div class="bau">${esc(b.a)}</div>${b.n?`<div class="bno">${esc(b.n)}</div>`:''}
+<div class="bst">${BST.map(([k,lb])=>`<button data-bst="${k}" data-id="${b.id}" aria-pressed="${s===k}">${lb}</button>`).join('')}</div>
+<div class="bac"><a class="lnk" href="${esc(bURL(b))}" target="_blank" rel="noopener">${b.u?'Abrir ↗':'Procurar ↗'}</a>${b.k==='Livro'||b.k==='Artigo'?`<select data-cl="${b.id}" aria-label="Levar ao clube de leitura"><option value="">Levar ao clube…</option>${cl.map(c=>`<option value="${c.id}">${esc(c.a.replace(/^Clube de leitura:\s*/i,''))} (${pd(c.d).getDate()}/${pd(c.d).getMonth()+1})</option>`).join('')}</select>`:''}<button class="bdl" data-bdl="${b.id}">Excluir</button></div></div>`}).join('')||'<p class="empty">Nada com esses filtros.</p>';
+}
+function bsheet(){
+  const bg=document.createElement('div');bg.className='sheetbg';
+  bg.innerHTML=`<form class="sheet" role="dialog" aria-modal="true" aria-label="Adicionar à biblioteca"><h3>Adicionar à biblioteca<button type="button" data-x aria-label="Fechar">×</button></h3>
+<div class="f" style="font-size:12px;font-weight:800;color:var(--mute)">TIPO<div class="pills" style="margin-top:4px">${Object.keys(BK).map((k,i)=>`<button type="button" data-v="${k}" aria-pressed="${i===0}" style="--c:${BK[k]}"><i></i>${k}</button>`).join('')}</div></div>
+<label class="f">TÍTULO<input type="text" name="t" required autocomplete="off"></label>
+<label class="f">AUTOR OU DIRETOR, ANO<input type="text" name="a" autocomplete="off"></label>
+<label class="f">ÁREA<input type="text" name="ar" list="bal" autocomplete="off" value="${esc(bA||'')}"><datalist id="bal">${BAREAS.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label>
+<label class="f">POR QUE LER OU VER<input type="text" name="n" autocomplete="off"></label>
+<label class="f">LINK (OPCIONAL)<input type="text" name="u" inputmode="url" autocomplete="off" placeholder="https://"></label>
+<div class="tg"><label><input type="checkbox" name="en">Em inglês</label><label><input type="checkbox" name="q" checked>Quero ver</label></div>
+<div class="sact"><button class="ok">Adicionar</button></div></form>`;
+  document.body.appendChild(bg);const f=bg.querySelector('form');let k='Livro';f.t.focus();
+  const close=()=>{bg.remove();document.removeEventListener('keydown',ek)};const ek=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',ek);
+  bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-x]'))return close();const p=e.target.closest('.pills button');if(p){k=p.dataset.v;p.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===p))}});
+  f.addEventListener('submit',e=>{e.preventDefault();const t=f.t.value.trim();if(!t)return;let u=f.u.value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+    const id='bx'+Date.now();op({k:'xadd',l:'bx',v:{id,k,t,a:f.a.value.trim(),ar:f.ar.value.trim()||'Outros',n:f.n.value.trim(),en:f.en.checked,u}});
+    if(f.q.checked)op({k:'bib',id,v:'quero'});close();render();toast('Adicionado à biblioteca')});
+}
+const views={cal,sem:weeks,est,tem:temas,sug,ger,bib};
 let view='cal';
 function render(){prog();views[view]()}
 function show(v){if(view!==v)scrollTo({top:0});view=v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));for(const k in views)document.getElementById('v-'+k).hidden=k!==v;render()}
@@ -467,6 +652,16 @@ document.querySelector('main').addEventListener('submit',e=>{
   render();
 });
 if(S.mv){for(const k in S.mv)if(!S.extra.some(a=>a.id===k))op({k:'ed',id:k,f:'d',v:S.mv[k]});delete S.mv;save()}
+document.getElementById('bq').addEventListener('input',bib);
+document.getElementById('ba').addEventListener('change',e=>{bA=e.target.value;bib()});
+document.getElementById('bnew').onclick=bsheet;
+document.getElementById('v-bib').addEventListener('click',e=>{const b=e.target.closest('[data-bk],[data-bs],[data-bst],[data-bdl]');if(!b)return;
+  if(b.dataset.bk){bK=b.dataset.bk;bib()}
+  else if(b.dataset.bs!==undefined){bS=b.dataset.bs;bib()}
+  else if(b.dataset.bst){const id=b.dataset.id,cur=S.bib[id]||'',nv=cur===b.dataset.bst?null:b.dataset.bst;op({k:'bib',id,v:nv});if(nv==='visto')boom(b);render()}
+  else{const id=b.dataset.bdl,t=bAll().find(x=>x.id===id).t;op({k:'bdel',id,v:1});render();toast('“'+t+'” saiu da lista',()=>{op({k:'bdel',id,v:null});render()})}});
+document.getElementById('v-bib').addEventListener('change',e=>{const s=e.target.closest('[data-cl]');if(!s||!s.value)return;const b=bAll().find(x=>x.id===s.dataset.cl),c=all().find(x=>x.id===s.value);
+  setF(c.id,'o','Livro: '+b.t+(b.a?' ('+b.a+')':''));render();toast(b.t+' vai para o '+c.a.replace(/^Clube de leitura:\s*/i,''))});
 document.getElementById('gq').addEventListener('input',ger);
 document.getElementById('gt').addEventListener('change',e=>{gT=e.target.value;ger()});
 document.getElementById('gnew').onclick=()=>sheet(null);
